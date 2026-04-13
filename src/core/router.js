@@ -1,4 +1,5 @@
 import App from '../App.jsx'
+import ErrorPage from '../pages/Error.jsx'
 
 console.log('load')
 

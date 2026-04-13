@@ -1,9 +1,5 @@
-import Wrapper from "./components/Wrapper";
-
 export default function App() {
   return (
-    <Wrapper>
-      <button>123</button>
-    </Wrapper>
+      <button onClick={()=>console.log(1234)}>123</button>
   )
 }

@@ -1,4 +1,11 @@
-export function h(tag, props, ...children) {
+import { registerClick } from "./handlers";
+
+export function h (tag, props, ...children) {
+  if (props['onClick']){
+    const handlerId = registerClick(props['onClick'])
+    props["data-handler"] = handlerId
+    delete props['onClick']
+  }
   if (typeof tag === 'function') {
     return tag({...props, children: children.flat()})
   }
@@ -10,8 +17,6 @@ export function h(tag, props, ...children) {
     : ''
 
   const childrenStr = children.flat().join('')
-  console.log('childrenStr', childrenStr);
-  console.log(2, `<${tag} ${attrs}>${childrenStr}</${tag}>`.replace(' >', '>'));
 
   return `<${tag} ${attrs}>${childrenStr}</${tag}>`.replace(' >', '>')
 }
