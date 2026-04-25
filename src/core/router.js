@@ -1,29 +1,33 @@
-import App from '../App.jsx'
-import ErrorPage from '../pages/Error.jsx'
+import render from './render.js'
+import { handlers } from './handlers.js'
 
 console.log('load')
 
-const routes = [
-  { path: '/', component: App },
-]
-
-const navigate = (pathname) => {
-  const route = routes
-    .find((route) => {
-      const pattern = route.path.replace(/:[^/]+/g, '([^/]+)') + '/?$'
-      const regex = new RegExp('^' + pattern)
-      return regex.test(pathname)
-    })
-  return route ? route.component : ErrorPage
+let routes = []
+let errorComponent = {}
+export const setRoutes = (routesList) => {
+  routes = routesList
+  console.log('routerList', routesList);
+  console.log('routes ', routes);
 }
+export const setErrorComponent = (Error) => {
+  errorComponent = Error
+}
+
+const navigate = pathname => routes
+  .find((route) => {
+    const pattern = route.path.replace(/:[^/]+/g, '([^/]+)') + '/?$'
+    const regex = new RegExp('^' + pattern)
+    return regex.test(pathname)
+  }) || errorComponent
 
 export const mountRoute = async () => {
   const href = (window.location.href).replace(/\/+$/, '')
   if (window.location.href.at(-1) === '/') history.replaceState({}, '', href)
   const { pathname } = new URL(href)
-  const content = navigate(pathname)
-  const app = document.querySelector('#app')
-  app.innerHTML = await content()
+  const { component, parentSelector } = navigate(pathname)
+  handlers.clean()
+  render(parentSelector, component())
 }
 
 document.addEventListener('click', async (event) => {
@@ -31,6 +35,12 @@ document.addEventListener('click', async (event) => {
   if (link) {
     const href = link.getAttribute('href')
     event.preventDefault()
+    const handlerElement = link.closest('[data-handler]')
+    if (handlerElement) {
+      // Имитируем клик для срабатывания обработчика, если он в родителе ссылки
+      handlerElement.click()
+    }
+
     if (href === 'back') {
       history.back()
       return

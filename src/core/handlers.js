@@ -2,6 +2,10 @@ export const handlers = {
   id: 0,
   click: {},
   submit: {},
+  clean: function () {
+    this.click = {}
+    this.submit = {}
+  },
   openModal: (modalId) => {
     document.getElementById(modalId).classList.add('show')
   },
@@ -21,6 +25,7 @@ export const handlers = {
 }
 
 export const registerClick = (handler) => {
+  console.log(handlers.click);
   const id = handlers.getId()
   handlers.click[id] = handler
   return id
@@ -32,7 +37,7 @@ export const registerSubmit = (handler) => {
   return id
 }
 
-export const initHandlers = () => {
+export const initListeners = () => {
   const handleClick = (e) => {
     const { handler } = e.target.dataset
     if (handlers.click[handler]) {
@@ -41,10 +46,10 @@ export const initHandlers = () => {
   }
 
   const handleSubmit = (e) => {
-    const { id } = e.target.dataset
+    const { handler } = e.target.dataset
     e.preventDefault()
-    if (handlers.submit[id]) {
-      handlers.submit[id](e)
+    if (handlers.submit[handler]) {
+      handlers.submit[handler](e)
     }
   }
 

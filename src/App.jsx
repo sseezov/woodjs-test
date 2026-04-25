@@ -1,5 +1,15 @@
 export default function App() {
   return (
-      <button onClick={()=>console.log(1234)}>123</button>
+    <>
+      <header>
+        <nav>
+          <a href="/a">Страница А</a>
+          <a href="/b">Страница Б</a>
+          <a href="/">Главная страница</a>
+        </nav>
+      </header>
+      <main id="main">главная</main>
+      <header>футер</header>
+    </>
   )
 }
