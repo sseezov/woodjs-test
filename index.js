@@ -3,7 +3,6 @@ import { mountRoute, setErrorComponent, setRoutes } from './src/core/router.js'
 import App from './src/App.jsx'
 import PageA from './src/pages/PageA.jsx'
 import PageB from './src/pages/PageB.jsx'
-import render from './src/core/render.js'
 import { initWood } from './src/core/initWood.js'
 
 const routes = [

@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev": "vite"
+    "dev": "vite",
+    "server": "node server.js"
   },
   "repository": {
     "type": "git",
@@ -13,7 +14,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/sseezov/woodjs-test/issues"
   },
@@ -26,6 +27,8 @@
     "vite": "^7.2.4"
   },
   "dependencies": {
-    "@sseezov/wood-js": "^0.2.0"
+    "@fastify/postgres": "^6.1.0",
+    "@sseezov/wood-js": "^0.2.0",
+    "fastify": "^5.10.0"
   }
 }

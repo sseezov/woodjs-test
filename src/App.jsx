@@ -1,15 +1,13 @@
-export default function App() {
+import { fetchUsers } from "./api/users"
+import CreateUserForm from "./components/CreateUserForm";
+
+export default async function App() {
+  const users = await fetchUsers()
+  console.log(1, users);
   return (
     <>
-      <header>
-        <nav>
-          <a href="/a">Страница А</a>
-          <a href="/b">Страница Б</a>
-          <a href="/">Главная страница</a>
-        </nav>
-      </header>
-      <main id="main">главная</main>
-      <header>футер</header>
+      <h1>Пользователи</h1>
+      <CreateUserForm/>
     </>
   )
 }
