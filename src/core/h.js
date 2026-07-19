@@ -28,16 +28,30 @@ const setProps = (props) => {
 };
 
 export function h(tag, props, ...children) {
+  // console.log('tag', tag);
+  // console.log('children', children);
   if (tag === 'Fragment') {
-    return children.flat().join('');
+    const fragment = document.createDocumentFragment();
+    const flatChildren = children.flat();
+    for (const child of flatChildren) {
+      if (typeof child === 'string') {
+        fragment.appendChild(document.createTextNode(escape(child)));
+      } else if (child instanceof Node) {
+        fragment.appendChild(child);
+      } else if (child !== null && child !== undefined) {
+        fragment.appendChild(document.createTextNode(escape(String(child))));
+      }
+    }
+    return fragment;
   }
 
   if (typeof tag === 'function') {
     return tag({ ...props, children: children.flat() });
   }
 
-  if (!String(children[0]).startsWith('<') && children[0]) {
-    children[0] = `${children[0]}`;
+  if (children.length === 1) {
+    // console.log(1111, children);
+    // children[0] = `${escape(children[0])}`;
   }
 
   if (props) {
@@ -46,14 +60,28 @@ export function h(tag, props, ...children) {
 
   const attrs = props
     ? Object.entries(props)
-        .filter(([, value]) => !!value) // убрал пустые классы типа 'class=""'
-        .map(([key, value]) => `${key}="${escape(value)}"`)
-        .join(' ')
+      .filter(([, value]) => !!value) // убрал пустые классы типа 'class=""'
+      .map(([key, value]) => `${key}="${escape(value)}"`)
+      .join(' ')
     : '';
 
-  const childrenStr = children.flat().join('');
+  const element = document.createElement(tag);
 
-  return `<${tag} ${attrs}>${childrenStr}</${tag}>`.replace(' >', '>');
+  const flatChildren = children.flat();
+  for (const child of flatChildren) {
+    if (typeof child === 'string') {
+      // текст — экранируем
+      element.appendChild(document.createTextNode(escape(child)));
+    } else if (child instanceof Node) {
+      // DOM-узел — вставляем как есть
+      element.appendChild(child);
+    } else if (child !== null && child !== undefined) {
+      // всё остальное — приводим к строке и экранируем
+      element.appendChild(document.createTextNode(escape(String(child))));
+    }
+  }
+
+  return element;
 }
 
 export const Fragment = 'Fragment';
