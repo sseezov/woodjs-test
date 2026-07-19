@@ -1,15 +1,18 @@
-import { initListeners } from './handlers.js'
-import { mountRoute, setRoutes, setErrorComponent } from './router.js'
-import render from './render.js'
+import { initListeners } from './handlers.js';
+import { render } from './render.js';
+import { mountRoute, setErrorComponent, setRoutes } from './router.js';
 
-export function initWood(
-  App,
-  routes,
-  errorComponent = { component: () => 'error', parentSelector: '#app' },
-) {
-  setRoutes(routes)
-  setErrorComponent(errorComponent)
-  render('#app', App())
-  initListeners()
-  mountRoute()
+export function initWood(App, routes, errorComponent) {
+  if (errorComponent) {
+    setErrorComponent(errorComponent);
+  }
+
+  if (routes) {
+    setRoutes(routes);
+    mountRoute();
+  }
+
+  render('#app', App());
+
+  initListeners();
 }
