@@ -3,7 +3,7 @@ export default async function usersRoutes(fastify) {
   fastify.get('/users', async (req, reply) => {
     const client = await fastify.pg.connect();
     try {
-      const { rows } = await client.query('SELECT id, username, email, role, created_at, updated_at FROM users ORDER BY id');
+      const { rows } = await client.query('SELECT id, username FROM users ORDER BY id');
       reply.send(rows);
     } finally {
       client.release();
@@ -26,12 +26,13 @@ export default async function usersRoutes(fastify) {
 
   // POST /users
   fastify.post('/users', async (req, reply) => {
+    console.log(111, req);
     const client = await fastify.pg.connect();
     try {
-      const { username, email, password, role } = req.body;
+      const { username } = req.body;
       const { rows } = await client.query(
-        'INSERT INTO users (username, email, password, role) VALUES ($1, $2, $3, $4) RETURNING id, username, email, role, created_at, updated_at',
-        [username, email, password, role || 'user']
+        'INSERT INTO users (username) VALUES ($1) RETURNING id',
+        [username]
       );
       reply.status(201).send(rows[0]);
     } finally {

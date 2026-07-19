@@ -7,6 +7,10 @@ export default async function App() {
   return (
     <>
       <h1>Пользователи</h1>
+
+      {users.map(user=> {
+        return <div>{user.username}</div>
+      })}
       <CreateUserForm/>
     </>
   )

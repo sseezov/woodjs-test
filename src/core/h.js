@@ -28,8 +28,6 @@ const setProps = (props) => {
 };
 
 export function h(tag, props, ...children) {
-  console.log('tag', tag);
-  console.log('children', children);
   if (tag === 'Fragment') {
     return children.flat().join('');
   }
